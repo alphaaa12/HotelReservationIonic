@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Réservation</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="search()">
+    <ion-item>
+      <ion-label position="floating">Date d'arrivée</ion-label>
+      <ion-input
+        type="date"
+        name="arrivalDate"
+        [(ngModel)]="arrivalDate"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Date départ</ion-label>
+      <ion-input
+        type="date"
+        name="departureDate"
+        [(ngModel)]="departureDate"
+      ></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" type="submit">Rechercher</ion-button>
+  </form>
+
+  <!-- message d'erreur -->
+  <p *ngIf="error" style="color: red; margin-top: 10px">
+    {{ error }}
+  </p>
+
+  <!-- résultats -->
+  <div *ngIf="searchDone">
+    <h2>Hôtels disponibles</h2>
+
+    <div *ngIf="availableHotels.length > 0; else noHotels">
+      <ion-item *ngFor="let hotel of availableHotels">
+        <ion-label>
+          <h2>{{ hotel.name }}</h2>
+          <p>{{ hotel.city }} - {{ hotel.price }} DT / nuit</p>
+        </ion-label>
+      </ion-item>
+    </div>
+
+    <ng-template #noHotels>
+      <p>Aucun hôtel disponible pour ces dates.</p>
+    </ng-template>
+  </div>
+</ion-content>
